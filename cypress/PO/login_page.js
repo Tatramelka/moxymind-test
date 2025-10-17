@@ -5,7 +5,8 @@ export class LoginPageSauceDemo {
     this.saucedemoUrl = "https://www.saucedemo.com/";
     this.usernameInput = "#user-name";
     this.passwordInput = "#password";
-    this.loginButton = "#login-button";
+    this.loginBtn = "#login-button";
+    this.errorMessage = '[data-test="error"]';
   }
 
   openUrl() {
@@ -23,8 +24,19 @@ export class LoginPageSauceDemo {
     return this;
   }
 
-  clickLoginButton() {
-    cy.get(this.loginButton).click();
-    return new HomePageSaucedemo();
+  clickloginBtn(expectError = false) {
+    cy.get(this.loginBtn).click();
+    if (expectError) {
+      return this;
+    } else {
+      return new HomePageSaucedemo();
+    }
+  }
+
+  verifyLockedOutError() {
+    cy.get(this.errorMessage)
+      .should("be.visible")
+      .and("contain", "Epic sadface: Sorry, this user has been locked out.");
+    return this;
   }
 }
