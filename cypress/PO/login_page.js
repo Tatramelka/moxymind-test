@@ -1,6 +1,6 @@
-import { HomePageSaucedemo } from "./home_page";
+import { HomePage } from "./home_page";
 
-export class LoginPageSauceDemo {
+export class LoginPage {
   constructor() {
     this.saucedemoUrl = "https://www.saucedemo.com/";
     this.usernameInput = "#user-name";
@@ -29,7 +29,7 @@ export class LoginPageSauceDemo {
     if (expectError) {
       return this;
     } else {
-      return new HomePageSaucedemo();
+      return new HomePage();
     }
   }
 

@@ -1,7 +1,7 @@
 import { ShoppingCartPage } from "./cart_page";
-import { LoginPageSauceDemo } from "./login_page";
+import { LoginPage } from "./login_page";
 
-export class HomePageSaucedemo {
+export class HomePage {
   constructor() {
     this.menuBtn = "#react-burger-menu-btn";
     this.logoutBtn = "#logout_sidebar_link";
@@ -19,8 +19,8 @@ export class HomePageSaucedemo {
   }
 
   clickLogout() {
-    cy.get(this.logoutBtn);
-    return new LoginPageSauceDemo();
+    cy.get(this.logoutBtn).click();
+    return new LoginPage();
   }
 
   openShoppingCart() {
