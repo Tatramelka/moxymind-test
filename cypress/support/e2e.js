@@ -17,6 +17,8 @@
 import "./commands";
 import "cypress-xpath";
 require("cypress-xpath");
+import chaiJsonSchema from "chai-json-schema";
+chai.use(chaiJsonSchema);
 
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
