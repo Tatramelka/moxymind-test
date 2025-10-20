@@ -1,11 +1,16 @@
 import { faker } from "@faker-js/faker";
 
 describe("POST – Create User", () => {
-  it("Successfully creates user with valid dataVysvetli toto este ", () => {
+  it("Successfully creates user with valid data", () => {
+    const apiKey = Cypress.env("reqres_api_key");
+    cy.log(`Using API key: ${apiKey}`);
+
     const userData = {
       name: faker.person.firstName(),
       job: faker.person.jobTitle(),
     };
+    cy.log("Generated test data:");
+    console.log("User data:", userData);
 
     const userSchema = {
       type: "object",
@@ -17,16 +22,26 @@ describe("POST – Create User", () => {
         createdAt: { type: "string" },
       },
     };
+    cy.log("Sending POST request");
+    cy.request({
+      method: "POST",
+      url: "https://reqres.in/api/users",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+      },
+      body: userData,
+    }).then((response) => {
+      cy.log("Receiving response");
 
-    cy.request("POST", "https://reqres.in/api/users", userData).then(
-      (response) => {
-        expect(response.status).to.eq(201);
-        expect(response.headers["content-type"]).to.include("application/json");
-        expect(response.body).to.have.property("id");
-        expect(response.body).to.have.property("createdAt");
+      cy.log("Validating response");
+      expect(response.status).to.eq(201);
+      expect(response.headers["content-type"]).to.include("application/json");
 
-        expect(response.body).to.be.jsonSchema(userSchema);
-      }
-    );
+      expect(response.body).to.have.property("id");
+      expect(response.body).to.have.property("createdAt");
+
+      expect(response.body).to.be.jsonSchema(userSchema);
+    });
   });
 });

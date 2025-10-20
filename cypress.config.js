@@ -1,25 +1,37 @@
 const { defineConfig } = require("cypress");
-const fs = require("fs"); // 🟢 Dôležité — načítanie Node.js modulu pre filesystem
+
+const fs = require("fs");
 
 module.exports = defineConfig({
   e2e: {
     baseUrl: "https://www.saucedemo.com/",
+
     specPattern: "cypress/e2e/**/*.cy.js",
-    supportFile: false,
+
+    supportFile: "cypress/support/e2e.js",
+
     chromeWebSecurity: false,
+
     video: false,
+
     proxy: false,
 
     setupNodeEvents(on, config) {
-      // 🔹 Načítanie env JSON súboru
-      const envFile = fs.readFileSync(
+      const envFiles = [
         "cypress/env/sauce_demo_env.json",
-        "utf-8"
-      );
-      const envConfig = JSON.parse(envFile);
 
-      // 🔹 Spojenie s existujúcim config.env
-      config.env = { ...config.env, ...envConfig };
+        "cypress/env/reqres_env.json",
+      ];
+
+      envFiles.forEach((filePath) => {
+        if (fs.existsSync(filePath)) {
+          const envFile = fs.readFileSync(filePath, "utf-8");
+
+          const envConfig = JSON.parse(envFile);
+
+          config.env = { ...config.env, ...envConfig };
+        }
+      });
 
       return config;
     },
